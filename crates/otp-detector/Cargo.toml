@@ -1,0 +1,18 @@
+[package]
+name = "otp-detector"
+version = "0.1.0"
+edition = "2021"
+description = "Isolated, on-device OTP detection for Velquo (port of pinaltech/veil-otp v1)"
+license = "MIT"
+
+[lib]
+name = "otp_detector"
+path = "src/lib.rs"
+
+[[bin]]
+name = "otp_stub"
+path = "src/bin/otp_stub.rs"
+
+[dependencies]
+regex = "1"
+serde_json = "1"

@@ -4,6 +4,69 @@ use std::sync::Arc;
 
 impl KdeConnectDaemon {
     pub(super) fn extract_otp_code(combined_text: &str) -> Option<String> {
+        // Cheap gate first: the model is only worth running when the
+        // notification contains a number and some OTP/verification wording.
+        if !Self::looks_like_otp_message(combined_text) {
+            return None;
+        }
+
+        static DETECTOR: std::sync::LazyLock<Option<otp_detector::Detector>> =
+            std::sync::LazyLock::new(|| otp_detector::Detector::from_embedded().ok());
+
+        if let Some(detector) = DETECTOR.as_ref() {
+            return detector
+                .detect(combined_text)
+                .map(|candidate| otp_detector::copyable(&candidate.code));
+        }
+
+        // Fallback only if the embedded model cannot be loaded.
+        Self::fallback_extract_otp_code(combined_text)
+    }
+
+    fn looks_like_otp_message(combined_text: &str) -> bool {
+        if !combined_text.chars().any(|c| c.is_numeric()) {
+            return false;
+        }
+        let lower = combined_text.to_ascii_lowercase();
+        const OTP_CUES: &[&str] = &[
+            "otp",
+            "2fa",
+            "passcode",
+            "one-time",
+            "onetime",
+            "verification",
+            "verify",
+            "verification code",
+            "security code",
+            "login code",
+            "auth code",
+            "authentication",
+            "confirmation code",
+            "access code",
+            "secret code",
+            "temporary code",
+            "one time password",
+            "one-time password",
+            "one time code",
+            "verification pin",
+            "temporary pin",
+            "your pin is",
+            "your code is",
+            "sign in",
+            "sign-in",
+            "signin",
+            "log in",
+            "login",
+            "security alert",
+            "do not share",
+            "do not disclose",
+            "never share",
+            "code",
+        ];
+        OTP_CUES.iter().any(|cue| lower.contains(cue))
+    }
+
+    fn fallback_extract_otp_code(combined_text: &str) -> Option<String> {
         let lower = combined_text.to_ascii_lowercase();
         let has_explicit_otp_word = lower
             .split(|c: char| !c.is_ascii_alphanumeric() && c != '-')

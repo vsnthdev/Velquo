@@ -87,6 +87,7 @@ objc2-foundation = { version = "0.3", features = [
 objc2-user-notifications = "0.3.2"
 block2 = "0.6"
 urlencoding = "2"
+otp-detector = { path = "../crates/otp-detector" }
 
 [profile.release]
 strip = "none"
