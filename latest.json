@@ -1,10 +1,10 @@
 {
-    "pub_date": "2026-12-25T07:59:25Z",
-    "version": "1.5.0",
+    "pub_date": "2027-01-01T04:57:46Z",
+    "version": "1.5.1",
     "platforms": {
         "darwin-aarch64": {
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRak9iRWxRUWppdTFTS2FOQW0rOW16TXNwSmpqSDlRZUxUckxDelFCTlMySGFWQkE0YkE4UTVWMmMrSFJPWnhOQjhGMHpzWE1VRnBCVFlGeURBZk53UDBSZWFIcVBEeXc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTg1NTY1CWZpbGU6VmVscXVvLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjUuMApkL3I0VHlOWnpZdnljcTBvTHRqamZwUzBBRVdDRWVES3pCUXZRVU5oTzlyY2JRc1dvdC9PcUlkUytnN3Z2WWFKb2hYWU0vYktzVTBGc2o2VDJZTDhBQT09Cg==",
-            "url": "https://github.com/vsnthdev/Velquo/releases/download/v1.5.0/Velquo.app.tar.gz"
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRak9iRWxRUWppdTY0aTQ4aTYvMXR0T3FXaWxHU0hQcTF6b0lVc0I1MTY3b0RaUk5uQ0tVaDJCSHZrcnl0dzJiL3Zrc0MvZGJCaUFMb2xoQ3RhNDhac2dzRzY2M2lHNVF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Nzc5NDY2CWZpbGU6VmVscXVvLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjUuMQo1SkoxZzlBMzFPeEhrbEc4K3FRM1hiU1pQRjVmNUNybU1Xdk96RmkvZDcvajYxSkdBQ1o0MkdqR0dNMzNaN1VUZkI0dXlQVGN3WVpWOVNlWUNvZ25EUT09Cg==",
+            "url": "https://github.com/vsnthdev/Velquo/releases/download/v1.5.1/Velquo.app.tar.gz"
         }
     }
 }
