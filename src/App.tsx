@@ -349,11 +349,17 @@ export default function App() {
             const el = dropZoneRef.current;
             if (!el) return false;
             const rect = el.getBoundingClientRect();
+            // Tauri reports drag positions in physical pixels, while
+            // getBoundingClientRect() uses CSS pixels. Convert so drops land
+            // correctly on Retina/HiDPI displays.
+            const dpr = window.devicePixelRatio || 1;
+            const x = pos.x / dpr;
+            const y = pos.y / dpr;
             return (
-                pos.x >= rect.left &&
-        pos.x <= rect.right &&
-        pos.y >= rect.top &&
-        pos.y <= rect.bottom
+                x >= rect.left &&
+        x <= rect.right &&
+        y >= rect.top &&
+        y <= rect.bottom
             );
         };
 
@@ -559,9 +565,12 @@ export default function App() {
     const hasArtworkBackdrop = Boolean(hasActiveMedia && artworkSrc);
 
     const handleDragMouseDown = (e: MouseEvent<HTMLDivElement>) => {
-        if (e.buttons == 1) {
-            getCurrentWindow().startDragging();
-        }
+        if (e.button != 0) return;
+        const target = e.target as HTMLElement;
+        if (target.closest("button, a, input, select, textarea")) return;
+        getCurrentWindow()
+            .startDragging()
+            .catch(() => {});
     };
 
     const handleFilesPicked = (count: number) => {
@@ -593,11 +602,15 @@ export default function App() {
 
     return (
         <div className="relative flex h-screen w-screen select-none overflow-hidden bg-transparent text-zinc-900 dark:text-zinc-100">
-            {/* Top window drag region aligned with macOS traffic lights */}
+            {/* Window drag regions: the empty top strip of the sidebar and the
+                right pane. Kept outside the content so nothing blocks them. */}
             <div
-                data-tauri-drag-region
                 onMouseDown={handleDragMouseDown}
-                className="fixed top-0 left-0 z-50 h-11 w-full"
+                className="fixed top-0 left-0 z-50 h-12 w-60"
+            />
+            <div
+                onMouseDown={handleDragMouseDown}
+                className="fixed top-0 right-0 left-60 z-50 h-10"
             />
 
             {/* Left transparent/vibrant sidebar */}
